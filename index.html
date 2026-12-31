@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-ticaret araçları | Okan Karakoç</title>
+<meta name="description" content="Okan Karakoç'un e-ticaret araçları: sipariş kârı, müşteri segmenti, indirim kontrolü ve ürün süreç takibi. Uydurma veriyle çalışan demo.">
+<style>
+:root{color-scheme:light dark;--z:light-dark(#fbfaf7,#171a19);--k:light-dark(#fff,#202524);--y:light-dark(#1d2b28,#e9efec);--s:light-dark(#5a6966,#a3b2ae);--c:light-dark(#dcdfd9,#36403d);--v:light-dark(#0f6b5c,#6fd0bd);--sa:light-dark(#fbf0c9,#4a3f16);--tu:light-dark(#fbdfc6,#553319);--ki:light-dark(#f8d3d0,#5b2626);--ye:light-dark(#d6eee3,#1d4638)}
+*{box-sizing:border-box}body{margin:0;background:var(--z);color:var(--y);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:1080px;margin:auto;padding:40px 20px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+p{max-width:65ch;margin:0 0 14px;color:var(--s)}a{color:var(--v)}nav{display:flex;flex-wrap:wrap;gap:4px 22px;border-bottom:1px solid var(--c);margin:28px 0 24px}
+button{font:inherit;color:inherit;cursor:pointer}nav button{border:0;background:none;padding:10px 0;color:var(--s);border-bottom:3px solid transparent;margin-bottom:-1px}
+nav [aria-selected=true]{color:var(--y);font-weight:600;border-color:var(--v)}:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+h2{font-size:22px;margin:0 0 6px}.t{overflow-x:auto;background:var(--k);border:1px solid var(--c);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--c);white-space:nowrap}tr:last-child td{border:0}th{color:var(--s);font-weight:500}.n{text-align:right}
+.e{padding:2px 9px;border-radius:5px}.d1,.eksik,.ölçülemedi{background:var(--sa)}.d2{background:var(--tu)}.d3,.zarar,.aykırı{background:var(--ki)}.kar,.uygun{background:var(--ye)}
+.p{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}.p h3{font-size:15px;margin:0 0 8px}.u{background:var(--k);border:1px solid var(--c);border-radius:8px;padding:12px;margin-bottom:10px}
+.u b{display:block;line-height:1.3}.u small{display:block;color:var(--s);margin-bottom:8px}.u button{display:block;margin-top:10px;width:100%;min-height:40px;border:1px solid var(--c);border-radius:6px;background:none}.u button:hover{border-color:var(--v)}
+.o{font-size:18px;color:var(--y);margin-bottom:18px}
+</style></head><body><div class="w">
+<h1>E-ticaret araçları</h1>
+<p>Web sitesi ve pazaryeri yönetirken çözdüğüm dört sorunun sade, çalışan örnekleri. Buradaki bütün ürün, müşteri ve siparişler uydurmadır.</p>
+<p>Okan Karakoç · <a href="https://www.linkedin.com/in/okankarakoc/">LinkedIn</a></p>
+<nav role="tablist" aria-label="Araçlar"></nav><main id="m" role="tabpanel" tabindex="-1"></main></div>
+<script src="src/hesap.js"></script><script src="src/ornek-veri.js"></script>
+<script>
+const H=Hesap,V=ORNEK,L=n=>n==null?'–':n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺',Y=n=>n==null?'–':'%'+n.toLocaleString('tr-TR',{maximumFractionDigits:1}),G=g=>g?g.split('-').reverse().join('.'):'–',E=(s,k)=>`<span class="e ${k||s}">${s}</span>`;
+const tablo=(b,s)=>`<div class="t"><table><thead><tr>${b.map(x=>`<th class="${x[1]||''}">${x[0]}</th>`).join('')}</tr></thead><tbody>${s.map(r=>`<tr>${r.map((h,i)=>`<td class="${b[i][1]||''}">${h}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const S={
+ 'Süreç takibi':()=>`<h2>Yeni ürün hangi aşamada, ne kadar bekledi?</h2><p>Bir günü geçen bekleme sarı, üç günü geçen turuncu, beş günü geçen kırmızı olur.</p><div class="p">${H.ASAMALAR.map((a,i)=>`<section><h3>${a} (${V.surec.filter(u=>u.asama===i).length})</h3>${V.surec.filter(u=>u.asama===i).map(u=>{const b=H.bekleme(u,V.bugun);return`<div class="u"><b>${u.ad}</b><small>${u.kod}</small>${i<4?E(b.gun?b.gun+' gündür bekliyor':'Bugün geldi','d'+b.duzey)+`<button data-k="${u.kod}">Aşamayı bitir</button>`:E('Tamamlandı','uygun')}</div>`}).join('')}</section>`).join('')}</div>`,
+ 'Sipariş kârı':()=>{const o=H.karOzeti(V.siparisler);return`<h2>Hangi sipariş gerçekten kazandırdı?</h2><p>Satıştan maliyet, komisyon, kargo, hizmet bedeli ve stopaj düşülür. Maliyeti girilmemiş sipariş toplama katılmaz.</p><p class="o">Net ${L(o.net)}, marj ${Y(o.marj)}. ${o.siparis} siparişin ${o.zarar} tanesi zararda, ${o.eksik} tanesinin maliyeti eksik.</p>`+tablo([['Sipariş'],['Ürün'],['Satış','n'],['Net kâr','n'],['Marj','n'],['Başabaş','n'],['Durum'],['Neden']],V.siparisler.map(s=>{const k=H.siparisKari(s);return[s.no,s.urun,L(s.satis),L(k.net),Y(k.marj),L(k.basabas),E({kar:'Kâr',zarar:'Zarar',eksik:'Eksik'}[k.durum],k.durum),k.neden]}))},
+ 'Müşteri segmentleri':()=>{const l=H.rfm(V.musteriSiparisleri,V.bugun);return`<h2>Kime ne zaman yazmalı?</h2><p>Son alışveriş, sipariş sayısı ve harcama 1 ile 5 arasında puanlanır. İptal edilen siparişler sayılmaz.</p><p class="o">${H.SEGMENTLER.map(s=>`${s} ${l.filter(x=>x.segment===s).length}`).join(', ')}</p>`+tablo([['Müşteri'],['Segment'],['R-F-M'],['Sipariş','n'],['Harcama','n'],['Son alışveriş','n']],l.slice(0,25).map(x=>[x.musteri,x.segment,[x.R,x.F,x.M].join('-'),x.siparis,L(x.ciro),x.gecen+' gün önce']))},
+ 'İndirim kontrolü':()=>`<h2>Üstü çizili fiyat doğru mu?</h2><p>İndirimden önceki 10 günün en düşük fiyatı üstü çizili fiyattan düşükse ürün işaretlenir. Yeterli geçmiş yoksa sonuç verilmez.</p>`+tablo([['Ürün'],['Satış fiyatı','n'],['Üstü çizili','n'],['Son 10 gün en düşük','n'],['Gerçek indirim','n'],['İndirim başlangıcı'],['Sonuç']],V.indirimler.map(u=>{const k=H.indirimKontrol(u);return[u.ad,L(u.fiyat),L(u.eskiFiyat),L(k.enDusuk),Y(k.gercekIndirim),G(k.basla),E(k.durum)]}))
+};
+const nav=document.querySelector('nav'),m=document.getElementById('m');let sec=Object.keys(S)[0];
+function ciz(){nav.innerHTML=Object.keys(S).map(k=>`<button role="tab" aria-selected="${k===sec}">${k}</button>`).join('');m.setAttribute('aria-label',sec);m.innerHTML=S[sec]()}
+nav.onclick=e=>{const b=e.target.closest('button');if(b){sec=b.textContent;ciz();nav.querySelector('[aria-selected=true]').focus()}};
+m.onclick=e=>{const k=e.target.dataset.k;if(!k)return;const u=V.surec.find(x=>x.kod===k);u.asama++;u.asamaTarihi=V.bugun;ciz()};ciz();
+</script></body></html>
